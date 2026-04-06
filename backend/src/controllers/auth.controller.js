@@ -106,15 +106,17 @@ export const updateProfile = async (req, res) => {
 		const userId = req.user._id
 
 		const { profilePic } = await User.findById(userId)
-		const flag = deleteFromDisk(profilePic)
+		if (profilePic !== '') {
+			const flag = deleteFromDisk(profilePic)
 
-		if (!flag) res.status(500).json({ message: 'Internal server error' })
+			if (!flag) res.status(500).json({ message: 'Internal server error' })
+		}
 
 		const updatedUser = await User.findByIdAndUpdate(
 			userId,
 			{ profilePic: result.message },
 			{ new: true },
-		)
+		).select('-password')
 
 		res.status(200).json(updatedUser)
 	} catch (error) {
