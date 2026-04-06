@@ -35,7 +35,7 @@ export const saveToDisk = (originalFilename, fileBuffer) => {
 
 export const deleteFromDisk = fileName => {
 	const oldAvatarFile = path.join(__dirname, '../..', fileName)
-	console.log(oldAvatarFile)
+	console.log('Delete file: ', oldAvatarFile)
 	try {
 		fs.unlinkSync(oldAvatarFile)
 		return true

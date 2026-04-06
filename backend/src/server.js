@@ -3,6 +3,7 @@ import dotenv from 'dotenv'
 import express from 'express'
 import path from 'path'
 
+import { rateLimit } from 'express-rate-limit'
 import { connectDB } from './lib/db.js'
 import authRoutes from './routes/auth.route.js'
 import messageRoutes from './routes/message.route.js'
@@ -13,8 +14,17 @@ const app = express()
 
 const PORT = process.env.PORT || 3000
 
-app.use(express.json()) //req.body
+const limiter = rateLimit({
+	windowMs: 1 * 60 * 1000, // 1 minutes
+	limit: 10, // each IP can make up to 10 requests per `windowsMs` (1 minute)
+	// message: 'Too many requests from this IP, please try again later.',
+	standardHeaders: true, // add the `RateLimit-*` headers to the response
+	legacyHeaders: false, // remove the `X-RateLimit-*` headers from the response
+})
+
+app.use(express.json({ limit: '10MB' })) //req.body
 app.use(cookieParser())
+app.use(limiter)
 
 app.use('/api/auth', authRoutes)
 app.use('/api/messages', messageRoutes)
