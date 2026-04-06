@@ -1,6 +1,12 @@
 import jwt from 'jsonwebtoken'
 import { ENV } from './env.js'
 
+import { dirname } from 'path'
+import { fileURLToPath } from 'url'
+
+const __filename = fileURLToPath(import.meta.url)
+export const __dirname = dirname(__filename)
+
 export const generateToken = (userId, res) => {
 	const { JWT_SECRET } = ENV
 	if (!JWT_SECRET) {

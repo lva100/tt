@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs'
+import { checkFileType, deleteFromDisk, saveToDisk } from '../lib/storage.js'
 import { generateToken } from '../lib/utils.js'
 import User from '../models/User.js'
 
@@ -84,4 +85,40 @@ export const login = async (req, res) => {
 export const logout = async (_, res) => {
 	res.cookie('jwt', '', { maxAge: 0 })
 	res.status(200).json({ message: 'Logged out successfully' })
+}
+
+export const updateProfile = async (req, res) => {
+	if (!req.file) {
+		res.status(400).json({ message: 'No file in request' })
+	}
+	try {
+		const check = await checkFileType(req.file.buffer)
+		if (check.success !== true) {
+			res
+				.status(500)
+				.json({ message: 'Only JPEG, PNG and GIF images are allowed!' })
+		}
+		const result = saveToDisk(req.file.originalname, req.file.buffer)
+		if (result.status === 'error') {
+			res.status(500).json({ message: result.message })
+		}
+
+		const userId = req.user._id
+
+		const { profilePic } = await User.findById(userId)
+		const flag = deleteFromDisk(profilePic)
+
+		if (!flag) res.status(500).json({ message: 'Internal server error' })
+
+		const updatedUser = await User.findByIdAndUpdate(
+			userId,
+			{ profilePic: result.message },
+			{ new: true },
+		)
+
+		res.status(200).json(updatedUser)
+	} catch (error) {
+		console.log('Error in update profile:', error)
+		res.status(500).json({ message: 'Internal server error' })
+	}
 }

@@ -1,5 +1,7 @@
+import cookieParser from 'cookie-parser'
 import dotenv from 'dotenv'
 import express from 'express'
+import path from 'path'
 
 import { connectDB } from './lib/db.js'
 import authRoutes from './routes/auth.route.js'
@@ -12,6 +14,7 @@ const app = express()
 const PORT = process.env.PORT || 3000
 
 app.use(express.json()) //req.body
+app.use(cookieParser())
 
 app.use('/api/auth', authRoutes)
 app.use('/api/messages', messageRoutes)
