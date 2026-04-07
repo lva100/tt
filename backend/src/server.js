@@ -1,7 +1,9 @@
 import cookieParser from 'cookie-parser'
+import cors from 'cors'
 import dotenv from 'dotenv'
 import express from 'express'
 import path from 'path'
+import { ENV } from './lib/env.js'
 
 import { rateLimit } from 'express-rate-limit'
 import { connectDB } from './lib/db.js'
@@ -23,7 +25,9 @@ const limiter = rateLimit({
 })
 
 app.use(express.json({ limit: '10MB' })) //req.body
+
 app.use(cookieParser())
+app.use(cors({ origin: ENV.CLIENT_URL, credentials: true }))
 app.use(limiter)
 
 app.use('/api/auth', authRoutes)

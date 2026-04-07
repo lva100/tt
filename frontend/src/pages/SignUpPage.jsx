@@ -114,7 +114,7 @@ function SignUpPage() {
 
 								<div className='mt-6 text-center'>
 									<Link to='/login' className='auth-link'>
-										Уже имеете аккаунт? Войти
+										Уже зарегистрированы? Войти
 									</Link>
 								</div>
 							</div>
