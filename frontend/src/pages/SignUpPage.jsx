@@ -46,7 +46,7 @@ function SignUpPage() {
 								<form onSubmit={handleSubmit} className='space-y-6'>
 									{/* FULL NAME */}
 									<div>
-										<label className='auth-input-label'>Full Name</label>
+										<label className='auth-input-label'>ФИО</label>
 										<div className='relative'>
 											<UserIcon className='auth-input-icon' />
 
@@ -82,7 +82,7 @@ function SignUpPage() {
 
 									{/* PASSWORD INPUT */}
 									<div>
-										<label className='auth-input-label'>Password</label>
+										<label className='auth-input-label'>Пароль</label>
 										<div className='relative'>
 											<LockIcon className='auth-input-icon' />
 

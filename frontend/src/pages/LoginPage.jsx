@@ -25,10 +25,10 @@ function LoginPage() {
 								<div className='text-center mb-8'>
 									<MessageCircleIcon className='w-12 h-12 mx-auto text-slate-400 mb-4' />
 									<h2 className='text-2xl font-bold text-slate-200 mb-2'>
-										Welcome Back
+										С возвращением
 									</h2>
 									<p className='text-slate-400'>
-										Login to access to your account
+										Войдите в свой аккаунт
 									</p>
 								</div>
 
@@ -47,14 +47,14 @@ function LoginPage() {
 													setFormData({ ...formData, email: e.target.value })
 												}
 												className='input'
-												placeholder='johndoe@gmail.com'
+												placeholder='iivanov@mail.com'
 											/>
 										</div>
 									</div>
 
 									{/* PASSWORD INPUT */}
 									<div>
-										<label className='auth-input-label'>Password</label>
+										<label className='auth-input-label'>Пароль</label>
 										<div className='relative'>
 											<LockIcon className='auth-input-icon' />
 
@@ -65,7 +65,7 @@ function LoginPage() {
 													setFormData({ ...formData, password: e.target.value })
 												}
 												className='input'
-												placeholder='Enter your password'
+												placeholder='Введите пароль'
 											/>
 										</div>
 									</div>
@@ -86,7 +86,7 @@ function LoginPage() {
 
 								<div className='mt-6 text-center'>
 									<Link to='/signup' className='auth-link'>
-										Don't have an account? Sign Up
+										Еще не зарегистрированы? Присоединиться
 									</Link>
 								</div>
 							</div>
@@ -102,13 +102,13 @@ function LoginPage() {
 								/>
 								<div className='mt-6 text-center'>
 									<h3 className='text-xl font-medium text-cyan-400'>
-										Connect anytime, anywhere
+										На связи всегда, везде
 									</h3>
 
 									<div className='mt-4 flex justify-center gap-4'>
-										<span className='auth-badge'>Free</span>
-										<span className='auth-badge'>Easy Setup</span>
-										<span className='auth-badge'>Private</span>
+										<span className='auth-badge'>Бесплатно</span>
+										<span className='auth-badge'>Легко подключиться</span>
+										<span className='auth-badge'>Конфиденциально</span>
 									</div>
 								</div>
 							</div>
